@@ -1,0 +1,4 @@
+To execute this project successfully, you'll require a platform with abundant memory space, as it was crafted on Google Colab 
+and demands substantial memory resources. Failure to meet this requirement may result in errors. Each code file is correctly named,
+ facilitating easy execution. However, before running them, please ensure to adjust the data paths to your preferred storage location or 
+import the data accordingly.

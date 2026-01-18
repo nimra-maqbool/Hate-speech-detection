@@ -1,0 +1,598 @@
+\documentclass[a4paper, 12pt]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{array}
+\usepackage{authblk}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{tabularx} 
+\usepackage{caption}
+\usepackage{rotating}
+\usepackage{threeparttable}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{float}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+	\title{Hate Speech Detection: Comparative Analysis of Random Forest, XGBoost, LSTM, and BERT Models for Hate Speech Classification\\}
+	\author{\IEEEauthorblockN{Nimra Maqbool}}
+         \affil[1]{Department of Computer Engineering, Information Technology University (ITU)}
+         \affil[]{Lahore, Pakistan}
+         \affil[]{Bsce21012@itu.edu.pk}
+	\maketitle
+	
+	\begin{abstract}
+	In the digital era, the proliferation of hate speech on social media platforms has necessitated the development of effective detection systems. This paper presents a comprehensive comparative analysis of machine learning and deep learning approaches for hate speech classification across diverse datasets, including a thorough comparison with existing methodologies. Specifically, this study evaluates the performance of two machine learning models Random Forest and XGBoost and two deep learning models, LSTM and BERT. Each model is trained using various embeddings, including Word2Vec, as well as GloVe, supplemented by TF-IDF for the machine learning models. Through rigorous cross-validation and hyperparameter tuning, the efficacy of each model and embedding combination is assessed. The results are analyzed not only to determine the most effective approach for hate speech detection but also to benchmark these results against previous studies in the field. This comparative analysis provides insights into the strengths and limitations of the models and embeddings used, aiming to contribute to the ongoing efforts in creating a safer online environment by advancing the state-of-the-art in hate speech detection.
+
+	\end{abstract}
+	
+	\begin{IEEEkeywords}
+	Classification, Random Forest, Xgboost, Deep Learning, LSTM, BERT, Analysis
+	\end{IEEEkeywords}
+	
+	\section{\textbf{Introduction}}
+
+        In the contemporary digital landscape, social media platforms have become integral to daily interactions, particularly among young users. Unfortunately, this increased connectivity has also witnessed a concerning rise in hate speech. This toxic form of communication not only disrupts social harmony but also poses a significant threat to individuals’ mental well-being. Notably, during the pandemic, the BBC \cite{b1}  reported a 20\% surge in online hate speech, while a study commissioned by the youth charity Ditch the Label revealed a staggering 50.1 million instances of racist hate speech in the UK and US between 2019 and mid-2021.
+
+        In response to this growing concern, our research project titled “Hate Speech Detection: A Comparative Analysis of Random Forest, XGBoost, LSTM, and BERT Models” aims to address this challenge head-on. We curate a diverse set of datasets, spanning binary, multiclass, and multilingual classifications, to train and evaluate advanced machine learning and deep learning models. Our model selection includes Random Forest and XGBoost, known for their predictive power, as well as Long Short-Term Memory (LSTM) networks, celebrated for their ability to process sequential data. Additionally, we incorporate BERT (Bidirectional Encoder Representations from Transformers), a state-of-the- art language model, to enhance our understanding of language nuances.
+
+        To enhance the model’s understanding of language nuances, we have employed various embeddings, and for machine learning models, the traditional TF-IDF. The implementation of our approach includes cross validation, a careful selection of hyperparameters for having high performance. Furthermore, the study includes a comparison with the previous literature conducted between the years 2017 and 2024. Thus, the goal of this paper is to evaluate the purpose of using different approaches to modeling in the identification of hate speech in certain types of datasets, highlighting the advantages and disadvantages of each approach on the basis of the results obtained in comparison.
+	
+	\section{\textbf{LITERATURE REVIEW}}
+        The significance of hate speech detection on social media relates strongly to the need to uphold the civility of the social media platforms. Various methodologies and models proposed by scholars have been considered to classify/label and possibly eliminate hate speech in the various languages and cultures.
+
+        Almaliki et al. (2023) also designed the Arabic BERT-Mini Model \cite{b2} (ABMM) for detecting hate speech on the twitter social media platform. Nonetheless, the performance of ABMM in Arabic language processing can be considered satisfactory and the highest score reached 86\%. In addition, this study has achieved 6\% accuracy and has demonstrated higher performance than other current state-of-art models. A new Arabic hate speech lexicon and dataset were also proposed in the study, while recalibration for biases in the annotation and training data was considered for future work.
+
+        Multiple Indo-European languages: Anusha M D and Shashirekha (2020) developed an ensemble model for hate speech detection in Indo-European languages \cite{b3}. They combined Gradient Boosting, Random Forest, and XGBoost classifiers with feature extraction methods like CountVectorizer and TF-IDF transformer. Their approach achieved competitive performance across English, German, and Hindi.
+        
+        Anusha M D and Shashirekha (2020) proposed the hate speech detection using machine learning model in Indo-European languages \cite{b3}. They integrated GBM, RF, and XGBM classifiers with feature selection techniques as CV and TF-IDF feature vector transformer. Their approach indeed offered performance as good as that of the other standard models for the target languages which include English, German, and Hindi.
+
+        Other previous work on hate speech classification include Davidson et al. (2017) \cite{b4}, who proposed algorithms that are able of achieving high precision and recall levels with multi-class classifiers. Urmi Saha et al. \cite{b5} (2019) focused on English only and achieved the accuracy ranged from 65\% to 68\% by doing the feature engineering and selection of better model.
+        
+        The Table \ref{tab:Literature-Review} shows the information of all Papers in tabular form.
+
+\begin{table}[htbp]
+    \caption{Description of Literature Review}
+    \centering
+    \renewcommand{\arraystretch}{1.5} % Adjust vertical spacing
+    \begin{tabular}{|p{2cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+        \hline
+        \textbf{Publication} & \textbf{Author} & \textbf{Evaluation} & \textbf{Limitation} \\
+        \hline
+        Electronics, 2023 & Malik Almaliki, Abdulqader M. Almars, Ibrahim Gad, El-Sayed Atlam & Accuracy  & Biases in data annotation\\
+        \hline
+        CEUR Workshop Proceedings, FIRE 2020 & Anusha MD,HL Shashirekha & Accuracy, F1-Score & Biases in data \\
+        \hline
+        ArXiv preprint & Davidson & Recall, Precision & Imbalanced data\\
+        \hline
+        FIRE 2019 & Urmi Saha & Accuracy & Biases in data \\
+        \hline
+    \end{tabular}
+    \label{tab:Literature-Review}
+\end{table}
+	\section{\textbf{Dataset}}
+	\subsection{\textbf{Hate Speech Dataset}}
+    The datasets employed in this study were sourced from the comprehensive collection presented in “Data Integration for Toxic Comment Classification: The datasets available in the current models that were analysed in the study include; “Making More Than 40 Datasets Easily Accessible in One Unified Format ” by Risch et al \cite{b7}. The above collection has made different datasets to be easily accessible in one format.
+    In the context of this research, the data set analyzed has been categorized into three groups as mentioned below.
+ 
+    For the purpose of this study, the dataset has been strategically divided into three distinct categories. 
+        \subsection{\textbf{Binary Classification Datasets}}
+        The first category deals with the task of binary classification, where the provided datasets are employed to differentiate between hate speech and non-hate speech.
+	\subsubsection{\textbf{Dataset-I}}
+        The Mandel dataset, introduced in the work by Thomas Mandl et al. titled “Overview of the HASOC track at FIRE 2019: Hate Speech and Offensive Content Identification in Indo-European Languages” \cite{b8}, showcases an imbalance. Non-hate instances make up around 63\% of the dataset \cite{b9}, leaving hate speech samples constituting roughly one-third of the non-hate instances.
+	\subsubsection{\textbf{Dataset-II}}
+         This Dataset Derived from the paper by Valerio Basile et al., “SemEval-2019 Task 5: Multilingual Detection of Hate Speech Against Immigrants and Women in Twitter,” \cite{b10} It offers a more balanced distribution of hate and non-hate samples \cite{b11}. However, it still presents a slight imbalance, with hate samples constituting around 58\% of the dataset.
+        \subsubsection{\textbf{Dataset-III}}
+        The study also   incorporates the Dynamically Generated Hate Dataset from ”Learning from the Worst: Dynamically Generated Datasets to Improve Online Hate Detection” \cite{b12}. It features a slight imbalance, with hate speech samples being more prevalent (approximately 54\% to 46\% non-hate), reflecting the dynamic and complex nature of online hate speech.
+        The Table \ref{tab:dataset-distribution} shows the distribution of the dataset across the different classes.
+
+\begin{table}[htbp]
+    \caption{Distribution of Data in Binary}
+    \centering
+    \renewcommand{\arraystretch}{1.5} % Adjust vertical spacing
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Dataset Name} & \textbf{T.Samples} & \textbf{H.sample} & \textbf{NH.sample}\\
+        \hline
+        \multirow{1}{*}{\centering Mandl} & \multirow{1}{*}{\centering 7005} & \multirow{1}{*}{\centering 2549} & \multirow{1}{*}{\centering 4456}\\
+        \hline
+        \multirow{1}{*}{\centering Basile} & \multirow{1}{*}{\centering 10,000} & \multirow{1}{*}{\centering 4210} & \multirow{1}{*}{\centering 5790}\\
+        \hline
+        \multirow{1}{*}{\centering Dynamic} & \multirow{1}{*}{\centering 41,255} & \multirow{1}{*}{\centering 22,262} & \multirow{1}{*}{\centering 18,993}\\
+        \hline
+    \end{tabular}
+    \label{tab:dataset-distribution}
+\end{table}
+
+	\subsection{\textbf{Multi-class Classification Datasets}}
+        In addition to binary classification, our study extends to multi-class classification to capture the varied and nuanced nature of hate speech. This could include different types of hate speech, such as those based on offensive, Profane, or other characteristics.
+
+ 	\subsubsection{\textbf{Dataset-I}}
+        The Mandel dataset, previously mentioned in the binary classification context, also serves a vital role in multiclass classification with its three distinct classes.
+
+ 	\subsubsection{\textbf{Dataset-II}}
+        Expanding upon its use in binary classification, the Dynamically Generated Hate Dataset is further utilized for its seven-class system. The dataset’s complexity is compounded by the presence of noise and the higher number of classes.
+         \subsubsection{\textbf{Dataset-III}}
+        The new addition to our multi- class classification is the Davidson dataset, stemming from the seminal work by Thomas Davidson et al., titled “Automated Hate Speech Detection and the Problem of Offensive Language.” \cite{b13} This dataset introduces a four-class system, adding another layer of complexity to our analysis.
+ The Table \ref{tab:dataset-distribution-Multiclass} shows the distribution of the dataset across the different classes.
+\begin{table}[htbp]
+    \caption{Distribution of Data in Multi-class}
+    \centering
+    \renewcommand{\arraystretch}{1.5} % Adjust vertical spacing
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Dataset Name} & \textbf{T.Samples} & \textbf{Classes}\\
+        \hline
+        \multirow{4}{*}{\centering Mandl} & \multicolumn{1}{c|}{\multirow{4}{*}{7005}} & none 4456\\
+        & & Hate 1267\\
+        & & Profane 760\\
+        & & Offensive 522\\
+        \hline
+        \multirow{7}{*}{\centering Dynamic} & \multicolumn{1}{c|}{\multirow{7}{*}{41,255}} & none 18993\\
+        & & derogation 9907\\
+        & & not-given 7197\\
+        & & animosity 3439\\
+        & & threatening 606\\
+        & & dehumanization 906\\
+        & & support 207\\
+        \hline
+        \multirow{3}{*}{\centering Davidson} & \multicolumn{1}{c|}{\multirow{3}{*}{24,783}} & neither 4163 \\
+        & & offensive 19190\\
+        & & Hate 1430\\
+        \hline
+    \end{tabular}
+    \label{tab:dataset-distribution-Multiclass}
+\end{table}
+	\subsection{\textbf{Multi-lingual Classification Datasets}}
+        The reduced language diversity of our study is considered through the usage of datasets in both English and German that were taken from the Mandl et al. This is helpful because it enables us to examine hate speech detection in different languages, which is important when creating a model that can be implemented on an international level.
+        
+         \subsubsection{\textbf{Dataset-I}}
+         According to Mandl et al., the dataset in English has 7005 samples and is aimed at identifying the presence of hate speech in the content written in English. 
+         \subsubsection{\textbf{Dataset-II}}
+
+         Complementing the English dataset, the German dataset \cite{b14}  contains 4670 samples and is instrumental in detecting hate speech in German-language content. The incorporation of this dataset also guarantees that our model has the capability of being tested and validated in different linguistic settings by taking into consideration the presence of language shifts when it comes to hate speech detection.
+	
+	\subsection{\textbf{Data pre-processing}}
+      The preparation of text data is fundamental in the case of machine learning models, especially when it comes to detecting hate speech. It starts by making an initial pre-processing of the data, where all the letters are forced to lowercase to have a well formatted data without cases. The frequent but less important words, known as stop words, are then eliminated to keep the analysis as focused as possible on words with highest importance. URLs, hashtags, and user mentions, irrelevant for sentiment analysis, have to be removed using regular expressions to clean textual data.
+        Additionally, HTML tags are removed to ensure only textual content is considered, and punctuation marks are discarded as they are non-informative. Tokenization splits the text into individual words, and lemmatization simplifies words to their base forms, grouping together inflected forms. A custom regular expression eliminates filler words that add no meaningful content. Trimming extra whitespace leaves a clean corpus, ready for feature extraction and model training. These preprocessing steps en- hance the model’s ability to detect hate speech by focusing on relevant elements of the text.
+
+        Flow of Pre-Processing is shown in Figure \ref{fig:Pre-Processing}.
+ \begin{figure}[H]
+		\centering
+		\includegraphics[height=6.5cm]{Pre-Processing.png} 
+		\caption{Pre-processing Steps - A concise overview of the text refinement process for machine learning analysis. }
+		\label{fig:Pre-Processing}
+	\end{figure}
+	\subsection{\textbf{Data splitting}}
+	Once data was pre-processed, we can then split into training and 
+        testing/validation sets.
+        The dataset was split into two parts 80\% of the Data was allocated for training, and the remaining 20\% was set aside for testing.
+
+ 	\subsection{\textbf{Embeddings}}
+        \subsubsection{\textbf{GloVe Embeddings}}
+        The GloVe (Global Vectors for Word Representation) model and Word2Vec algorithm are commonly used for obtaining vector representations of words in hate speech detection tasks. GloVe learns word vectors by aggregating a word-word co-occurrence matrix from a corpus, capturing both the probability of a word’s appearance and its co-occurrence patterns with other words.
+   
+         The 300-dimensional (300d) and 50-dimensional (50d) versions provide varying levels of context and nuances, with higher dimensions capturing more information but requiring more computational resources.
+ 
+    \subsubsection{\textbf{Word2Vec Embeddings}}
+    2)Word2Vec, on the other hand, utilizes neural networks, specifically a Continuous Bag of Words (CBOW) or Skip-Gram model, to generate distributed representations of words. The 300-dimensional (300d) Word2Vec model offers a deep semantic understanding of words based on their context within the training corpus.
+
+     \subsubsection{\textbf{TF-IDF}}
+    Term Frequency-Inverse Document Frequency (TF-IDF) is a numerical statistic used to measure the importance of a word in a document relative to a corpus. While TF-IDF is commonly used in information retrieval and text mining, it was not employed with the LSTM model due to the LSTM’s capability in capturing sequence and context. Instead, the rich, pre-trained embeddings of GloVe and Word2Vec, which encapsulate contextual information, were utilized in hate speech detection. These embedding methods play a crucial role in converting text into a numerical format that machine learning models can understand, enabling effective analysis and classification of hate speech language.
+
+
+	\subsection{\textbf{Models}}
+    In our study, we employed two machine learning models—Random Forest and XGBoost—alongside one deep learning model, LSTM (Long Short-Term Memory), and BERT(Bidirectional Encoder Representations from Transformers) to tackle the challenge of hate speech detection. 
+    \subsubsection{\textbf{Random Forest model}}
+    The Random Forest model is a robust ensemble learning method that operates by constructing a multitude of decision trees during training and outputting the class that is the mode of the classes of the individual trees. This model is known for its high accuracy, ability to handle large data sets with higher dimensionality, and provides estimates of what variables are important in the classification.
+
+    \subsubsection{\textbf{XGBoost model}}
+    XGBoost means extreme gradient boosting which is an advance and robust version of gradient boosting system. It is a strong technique that constructs sequential patterns which try to undo errors of prior paradigms. XGBoost is preferred for its fast computation and efficiency and is frequently utilized in machine learning competitions.
+
+    \subsubsection{\textbf{LSTM model}}
+   LSTM model is an RNN family where implies capabilities to learning order dependence in prediction problems related to sequence. This is particularly useful for text data where in the order of a sequence of texts matters and can be a good choice when working on scenarios such as hate speech detection where the formation of words and sequences gives vital meaning.
+ 
+    \subsubsection{\textbf{BERT model}}
+    BERT is a transformer-based model that is trained from scratch but pre-trained with bidirectional embeddings, developed by Google. HSEC is especially beneficial in content comprehension as it is able to take into consideration both forward and backward context of a sentence. BERT has been noted for its high accuracy in NLP tasks such as hate speech detection due to its effectiveness in capturing complex linguistic patterns.
+
+    \subsection{\textbf{Architecture of Random Forest}}
+
+    To avoid over-fitting of our evaluation metrics, we carefully pre-processed our data through preparing data containing training data and testing data. To quantify word significance and as an input to our Random Forest classifier, we used the TF-IDF vectorization. This classifier used for high-dimensional data processing and avoiding overfitting was assessed thoroughly with accuracy, precision, recall, F1 measure.
+
+    We further augmented our text data using pre-trained embeddings for the text for semantic richness.The Random Forest model, trained on these embeddings, synthesized insights from multiple decision trees, enhancing both accuracy and robustness. Evaluation affirmed the model's proficiency in hate speech classification. 
+    
+    The Architecture is shown in Figure \ref{fig:Architecture_Random_forest}.
+    \begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.9\linewidth]{Architecture_Random_forest.png} 
+		\caption{This diagram shows multiple decision trees working together in a Random Forest to classify data.}
+		\label{fig:Architecture_Random_forest}
+    \end{figure}
+
+    \subsection{\textbf{Architecture of XGBoost}}
+    We used TF-IDF vectorization to convert text into numerical representations, capturing word significance. The XGBoost classifier, known for efficiency and performance, was trained on these vectors. XGBoost iteratively improves accuracy by building sequential trees that correct errors.
+    Classifier predictions were rigorously evaluated using accuracy, precision, recall, and F1 scores. Incorporating pre-trained word embeddings enriched the XGBoost model, enabling it to discern subtle linguistic nuances. Performance was similarly evaluated, ensuring effectiveness in accurately classifying text data.
+
+	\subsubsection{\textbf{Training Process}}
+    For our machine learning models, we conducted a comprehensive cross-validation process with both embeddings and TF-IDF features across a range of estimators [50, 100, 150, 200, 250, 300, 350]. This step was crucial to determine the optimal number of trees that contribute to the ensemble’s predictive power without overfitting. 
+    
+    Following this, we employed RandomizedSearchCV to hyper-tune the model parameters. By providing a grid of potential parameters, RandomizedSearchCV randomly sampled from the grid, performed cross-validation, and determined the best parameters based on the highest accuracy score.
+    
+    Once the optimal parameters were identified, we trained our models using these settings to maximize performance. The effectiveness of the models was then evaluated using several key metrics:
+
+\[
+F1_{\text{macro}} = 2 \times \frac{{\text{precision}_{\text{macro}} \times \text{recall}_{\text{macro}}}}{{\text{precision}_{\text{macro}} + \text{recall}_{\text{macro}}}}
+\]
+
+
+\[
+F1_{\text{micro}} = 2 \times \frac{{\text{precision}_{\text{micro}} \times \text{recall}_{\text{micro}}}}{{\text{precision}_{\text{micro}} + \text{recall}_{\text{micro}}}}
+\]
+
+
+\[
+\text{Accuracy} = \frac{{\text{TP} + \text{TN}}}{{\text{TP} + \text{TN} + \text{FP} + \text{FN}}}
+\]
+\[
+\text{Precision}_{\text{macro}} = \frac{1}{N} \sum_{i=1}^{N} \frac{{\text{TP}_i}}{{\text{TP}_i + \text{FP}_i}}
+\]
+
+\[
+\text{Recall}_{\text{macro}} = \frac{1}{N} \sum_{i=1}^{N} \frac{{\text{TP}_i}}{{\text{TP}_i + \text{FN}_i}}
+\]
+
+ 	\subsection{\textbf{Architecture of LSTM}}
+    Our LSTM architecture processes text data for multi-class classification. It starts with a nontrainable embedding layer, mapping words to 300-dimensional vectors using a pre-trained embedding matrix to capture semantic meanings. The LSTM layer with 64 units analyzes sequence data, capturing long-term dependencies and contextual information.  
+    A dropout layer prevents overfitting. Two dense layers follow with ReLU and softmax activations for multi-class, and sigmoid for binary classification, producing probability distributions across classes. The model is compiled with Adam optimizer and categorical crossentropy loss. Early stopping halts training to prevent overfitting.
+
+    Performance is evaluated on the test set using accuracy, precision, recall, and F1 score metrics. The confusion matrix provides insight into the model’s performance across classes. This LSTM architecture, combined with embeddings, offers a powerful approach to multi-class text classification.
+    
+    \begin{figure}
+    \centering
+	\includegraphics[width=0.9\linewidth]{LSTM_architecture.png} 
+	\caption{Architecture of the LSTM Network}
+	\label{fig:Architecture_LSTM}
+\end{figure}
+
+
+    \subsection{\textbf{Architecture of BERT}}
+    Our BERT architecture is tailored for text classification tasks. It utilizes a pre-trained BERT model to encode input text into contextualized embeddings, capturing intricate semantic meanings.
+    
+    The classification task is facilitated by adding a classification layer on top of BERT’s output. This layer, typically consisting of one or more dense layers, maps the contextualized embeddings to the output classes. For multi-class classification, soft- max activation is commonly used, while sigmoid activation suits binary classification.
+    
+    During training, the model undergoes fine-tuning to adapt BERT’s parameters to the specific task at hand. This process involves training the entire model or only a few top layers, depending on available computational resources and dataset size. To ensure optimal performance, only the best-performing epochs are saved, while underperforming epochs are labeled as ”bad-epoch-BERT.” This selective saving process helps maintain model integrity and prevent overfitting.
+    
+    Evaluation metrics such as accuracy, precision, recall, and F1 score are used to assess the model’s performance on a separate test set. The confusion matrix provides additional insights into the model’s classification performance across different classes.
+
+	\section{\textbf{System Overview}}
+    Our hate speech detection system integrates machine learning and deep learning techniques. We begin by preprocessing text data, ensuring cleanliness through lowercasing, stopword removal, and lemmatization. For machine learning, we employ Random Forest and XGBoost classifiers with TF-IDF vectorization and word embeddings. Hyperparameter tuning via RandomizedSearchCV optimizes model performance, with evaluation based on metrics like F1 score, accuracy, precision, and recall.
+
+    In our deep learning approach, we utilize an LSTM network with pre-trained GloVe embeddings to capture word semantics. Early stopping prevents overfitting during training, and evaluation metrics include accuracy, precision, recall, and F1 score.
+
+    Additionally, BERT is integrated into our system for both multilingual and monolingual classification tasks, handling binary as well as multiclass classifications. Our system's architecture accommodates various feature representations and model types, offering a robust solution for detecting hate speech nuances in textual data.
+    
+
+	\section{\textbf{Software and Hardware Configuration}}
+	        The project leveraged the computational resources provided by Google Colab, utilizing the NVIDIA Tesla T4 GPU, which is well-suited for deep learning tasks due to its high performance and efficiency. On the software front, We utilized Pandas and NumPy for data manipulation, gensim and nltk for text processing, and scikit-learn’s CountVectorizer and TfidfVectorizer for feature extraction. For the LSTM model, we incorporated Keras, which runs on TensorFlow’s backend. These libraries were chosen for their widespread use in the research community, extensive documentation, and active support, making them a reliable choice.
+	
+	\section{\textbf{Results}}
+        The table \ref{TABLE:Binary Accuracy} and \ref{TABLE:Multiclass_Accuracy_RF_XGboost} and \ref{TABLE: Multilingual Accuracy} showcases the results of binary, multi-class and Multilingual classification tasks performed using Random Forest, XGBoost models, and BERT respectively. It includes the best results obtained either from the initial phase or after hyperparameter optimization. The table highlights the Accuracy and Macro F1 Score of the models, emphasizing the importance of feature representation methods such as Embeddings and TF-IDF in improving predictive accuracy.
+
+	\subsection{\textbf{Machine Learning and Deep Learning Models}}
+        This section presents tables that details the performance Loss, Accuracy, and F1-score—of the evaluated models: Random Forest, XGBoost, and BERT.
+        \subsubsection{\textbf{Binary}}
+        The accuracy and macro F1 score for binary data are summarized in Table \ref{TABLE:Binary Accuracy}. This table highlights the performance of Random Forest and XGBoost models across various embeddings following fine-tuning on Binary datasets. 
+        
+        \subsubsection{\textbf{Multiclass}}
+        The accuracy and macro F1-score for multiclass data are summarized in Table \ref{TABLE:Multiclass_Accuracy_RF_XGboost}. This table showcases the performance of the Random Forest and XGBoost models with various embeddings after fine-tuning. The results provide a clear comparison of how different embeddings influence the effectiveness of these models in multiclass hate speech classification, highlighting their strengths and identifying areas for potential improvement.
+
+        Table \ref{TABLE:multiclass_binary_LSTM_ACcuracy} presents the accuracy and F1-score for both multiclass and binary models after applying the LSTM model. This comprehensive evaluation highlights the performance of LSTM across different classification tasks, providing valuable insights into its strengths and areas for potential improvement in hate speech detection.
+        
+	\subsection{\textbf{Large Language Model}}
+        This section deals with the BERT model for Binary as multi-lingual as well as non-multilingual datasets.
+        \subsubsection{\textbf{Binary Classification}}
+        The accuracy and macro F1 score for binary data are summarized in Table \ref{TABLE:Binary_BERT_ACcuracy}. This table showcases the performance of BERT models after fine-tuning.
+
+        \subsubsection{\textbf{Multilingual Classification}}
+        The accuracy and macro F1 score for binary data are summarized in Table \ref{TABLE: Multilingual Accuracy}. This table highlights the performance of BERT models after fine-tuning.
+
+        \begin{table*}[h!]
+        \begin{center}
+        \centering
+        \begin{threeparttable}
+         \caption{Accuracy and F1-score of Bert Models in Multilingual Tasks}
+          \begin{tabular}{llcccccc}
+            \toprule
+            \multirow{2}{*}{Methods} &
+            \multirow{2}{*}{Data} &
+              \multicolumn{2}{c}{Multilingual Dataset}  \\
+             & & {ACC.} & {Macro.FS}\\
+             \midrule
+             Bert & Binary & 86.82 & 78.31  \\
+                  & Multi-class & 88.67 & 79.13  \\
+            \bottomrule
+            \label{TABLE: Multilingual Accuracy}
+          \end{tabular}
+          \end{threeparttable}
+        \end{center}
+        \end{table*}
+
+        \begin{table*}
+\centering
+\begin{threeparttable}
+ \caption{Accuracy, loss and F1-score of BERT Model in Binary Classification Tasks}
+  \begin{tabular}{llcccccc}
+    \toprule
+    \multirow{2}{*}{Methods} &
+      \multicolumn{2}{c}{Basile} &
+      \multicolumn{2}{c}{Mandl} &
+      \multicolumn{2}{c}{Dynamic}  \\
+      & {ACC.} & {Macro.FS} & {ACC.} & {Macro.FS} & {ACC.} & {Macro.FS}\\
+     \midrule
+     BERT & 91.00 & 82.13  &  94.23 & 71.23 &  93.39 & 84.96  \\
+    \bottomrule
+    \label{TABLE:Binary_BERT_ACcuracy}
+  \end{tabular}
+  \end{threeparttable}
+\end{table*}
+
+\begin{table*}
+\centering
+\begin{threeparttable}
+ \caption{Accuracy, loss and F1-score of LSTM Model in Binary and Multiclass Classification Tasks}
+  \begin{tabular}{llcccccc}
+    \toprule
+    \multirow{2}{*}{Methods} &
+    \multirow{2}{*}{Type} &
+      \multicolumn{2}{c}{Basile} &
+      \multicolumn{2}{c}{Mandl} &
+      \multicolumn{2}{c}{Dynamic}  \\
+      & & {ACC.} & {Macro.FS} & {ACC.} & {Macro.FS} & {ACC.} & {Macro.FS}\\
+     \midrule
+     LSTM & Binary & 71.81 & 65.67  &  75.83 & 68.30 &  79.56 & 71.96  \\
+          & MultiClass & 65.32 & 59.90  & 68.62 & 61.67 &  89.83 & 89.76  \\
+    \bottomrule
+    \label{TABLE:multiclass_binary_LSTM_ACcuracy}
+  \end{tabular}
+  \end{threeparttable}
+\end{table*}
+
+\begin{table*}
+\centering
+\begin{threeparttable}
+ \caption{Accuracy and F1-score of Random Forest and XGBoost Models in Binary Classification Tasks}
+  \begin{tabular}{llcccccc}
+    \toprule
+    \multirow{2}{*}{Methods} &
+    \multirow{2}{*}{Techniques} &
+      \multicolumn{2}{c}{Basile} &
+      \multicolumn{2}{c}{Mandl} &
+      \multicolumn{2}{c}{Dynamic}  \\
+     & & {ACC.} & {Macro.FS} & {ACC.} & {Macro.FS} & {ACC.} & {Macro.FS}\\
+     \midrule
+     RF & TF-IDF & 74.00 & 74.13  &  69.23 & 61.23 &  61.39 & 60.96  \\
+     & Glove-300 & 73.45 & 72.16 & 68.16 & 67.16 & 66.24 & 65.03 \\
+     & Glove-50 & 73.35 & 71.35 & 67.34 & 51.64 & 65.81 & 64.03 \\
+     & Word2vec-300 & 73.45 & 71.04 & 67.88 & 57.55 & 61.81 & 60.03 \\
+  Xgboost & TF-IDF & 77.60 & 76.54 & 69.51 & 62.84 & 68.68 & 68.48\\
+    & Glove-300 & 73.55 & 72.41 & 67.02 & 60.61 & 67.35 & 65.53 \\
+     & Glove-50 & 74.85 & 73.81 & 64.81 & 58.82 & 61.81 & 61.05 \\
+     & Word2vec-300 & 75.20 & 73.96 & 66.88 & 60.00 & 64.81 & 64.10 \\
+    \bottomrule
+    \label{TABLE:Binary Accuracy}
+  \end{tabular}
+  \end{threeparttable}
+\end{table*}
+
+ \begin{table*}
+\begin{center}
+\centering
+\begin{threeparttable}
+ \caption{Accuracy and F1-score of Random Forest and XGBoost Models in Multiclass Classification Tasks}
+  \begin{tabular}{llcccccc}
+    \toprule
+    \multirow{2}{*}{Methods} &
+    \multirow{2}{*}{Techniques} &
+      \multicolumn{2}{c}{Mandl} &
+      \multicolumn{2}{c}{Dynamic} &
+      \multicolumn{2}{c}{Davidson}  \\
+     & & {ACC.} & {Macro.FS} & {ACC.} & {Macro.FS} & {ACC.} & {Macro.FS}\\
+     \midrule
+     RF & TF-IDF & 49.40 & 44.69  &  58.23 & 56.23 &  89.30 & 64.96  \\
+     & Glove-300 & 42.45 & 52.16 & 56.16 & 55.16 & 84.78 & 64.03 \\
+     & Glove-50 & 42.35 & 51.35 & 56.34 & 55.64 & 83.81 & 62.03 \\
+     & Word2vec-300 & 41.45 & 51.04 & 59.88 & 58.55 & 86.81 & 57.03 \\
+  Xgboost & TF-IDF & 57.60 & 54.54 & 58.51 & 49.84 & 90.68 & 71.48\\
+    & Glove-300 & 59.55 & 50.41 & 73.02 & 72.61 & 87.35 & 63.53 \\
+     & Glove-50 & 58.85 & 43.81 & 74.81 & 73.82 & 85.81 & 69.05 \\
+     & Word2vec-300 & 48.20 & 47.96 & 75.88 & 73.00 & 89.81 & 66.10 \\
+    \bottomrule
+    \label{TABLE:Multiclass_Accuracy_RF_XGboost}
+  \end{tabular}
+  \end{threeparttable}
+\end{center}
+\end{table*}
+
+	\section{\textbf{Analysis}}
+        In this section, we compare the results across different models on various datasets and benchmark them against findings from previous research. This comprehensive analysis provides insights into the relative performance and effectiveness of each model in the context of hate speech detection.
+        
+        \subsection{\textbf{Binary Classification}}
+
+        The Figures \ref{fig:Binary_graph}  depict three plots corresponding to different datasets. These plots showcase the best accuracy achieved with optimal embeddings. 
+        
+        Specifically, plot (a) represents the Mandle dataset using Word2vec. In this plot, both accuracy and loss are visualized. The training accuracy stands at 81.54\%, while the validation accuracy is 71.81\%. Additionally, the training loss is 55.65\%, and the validation loss is 60.67\%. 
+        
+        Plot (b) represents the Dynamic dataset using 300-dimensional Glove. The training accuracy stands at 85.34\%, while the validation accuracy is 75.83\%. Additionally, the training loss is 53.56\%, and the validation loss is 61.30\%. 
+        
+        Plot (c) represents the Basile dataset using Word2vec. The training accu- racy stands at 89.76\%, while the validation accuracy is 79.56\%. Additionally, the training loss is 51.45\%, and the validation loss is 59.96\%.
+        
+        \subsubsection{\textbf{Binary Classification by BERT}}
+        
+        In this section, we evaluate the performance of the BERT model on each binary dataset. By examining its effectiveness across multiple datasets.
+        
+        The Figures \ref{fig:Bert Accuracy}, \ref{fig:Bert Accuracy1}, \ref{fig:Bert Accuracy2} depict three plots corresponding to different datasets. These plots showcase the best accuracy, loss, and best F1-Score achieved with optimal embeddings.
+        Specifically, Figure \ref{fig:Bert Accuracy} represents the Mandle dataset. In this plot, both accuracy and loss are visualized. The training accuracy stands at 94.23\%, while the validation accuracy is 83.45\%. Additionally, the training loss is 30.21\%, and the validation loss is 60.76\%. Furthermore the F1-Score of training is 79.37\% and validation is 71.23\%.
+        
+        Figure \ref{fig:Bert Accuracy1} represents the Dynamic dataset. In this plot, both accuracy and loss are visualized. The training accuracy stands at 94.43\%, while the validation accuracy is 89.39\%. Additionally, the training loss is 35.54\%, and the validation loss is 62.98\%. Furthermore, the F1-Score of training is 87.23\% and validation is 81.94\%.
+        \begin{figure}[H]
+       \centering
+       %[width=\linewidth]
+        \includegraphics[height=6.5cm]{mandle_BERT_binary.png}
+        \caption{Mandle Results for BERT Binary Classification}
+        \label{fig:Bert Accuracy}
+        \end{figure}
+        
+        Figure \ref{fig:Bert Accuracy1} represents the Basile dataset. In this plot, both accuracy and loss are visualized. The training accuracy stands at 99.85\%, while the validation accuracy is 91.00\%. Additionally, the training loss is 32.95\%, and the validation loss is 54.67\%. Furthermore the F1-Score of training is 93.96\% and validation is 84.13\%.
+        \begin{figure}[H]
+       \centering
+       %[width=\linewidth]
+        \includegraphics[height=6.5cm]{ basile_BERT_binary.png}
+        \caption{Basile results for BERT Binary Classification}
+        \label{fig:Bert Accuracy2}
+        \end{figure}
+         \begin{figure}[H]
+       \centering
+       %[width=\linewidth]
+        \includegraphics[height=6.5cm]{ Dynamic_BERT_binary.png}
+        \caption{Dynamic results for BERT Binary Classification}
+        \label{fig:Bert Accuracy1}
+        \end{figure}
+        
+        \subsection{\textbf{Multiclass Classification}}
+    The Figures \ref{fig:multiclass_graph}  depict three plots corresponding to different datasets. These plots showcase the best accuracy achieved with optimal embeddings. 
+    \begin{figure*}
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth} 
+        \centering
+        \includegraphics[width=\linewidth]{mandle_binary_lstm.png}
+        \caption{Binary Mandle LSTM word2vec}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth} 
+        \centering
+        \includegraphics[width=\linewidth]{dynamic_binary_lstm.png}
+        \caption{Binary Dynamic LSTM Glove 300}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth} 
+        \centering
+        \includegraphics[width=\linewidth]{Binar_basil_LSTM.png}
+        \caption{Binary Basile LSTM word2vec}
+    \end{subfigure}
+    \caption{Graphs illustrating the accuracy and loss in Binary classification by LSTM.}
+    \label{fig:Binary_graph}
+\end{figure*} 
+
+\begin{figure*}
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth} 
+        \centering
+        \includegraphics[width=\linewidth]{mandle_multiclass_lstm.png}
+        \caption{Multiclass Mandle LSTM Glove 300}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth} 
+        \centering
+        \includegraphics[width=\linewidth]{dynamic_multiclass_lstm.png}
+        \caption{Multiclass Dynamic LSTM Glove 300}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth} 
+        \centering
+        \includegraphics[width=\linewidth]{davidson_multiclass_lstm.png}
+        \caption{Multiclass Davidson LSTM Glove 300}
+    \end{subfigure}
+    \caption{Graphs illustrating the accuracy and loss in Multiclass classification by LSTM.}
+    \label{fig:multiclass_graph}
+\end{figure*}
+
+    Specifically, plot (a) represents the Mandle dataset using 300-dimensional Glove. In this plot, both accuracy and loss are visualized. The training accuracy stands at 74\%, while the validation accuracy is 65.32\%. Additionally, the training loss is 64\%, and the validation loss is 58.90\%. 
+    
+    Plot (b) represents the Dynamic dataset using 300-dimensional Glove. The training accuracy stands at 78\%, while the validation accuracy is 68.62\%. Additionally, the training loss is 64\%, and the validation loss is 78.89\%. 
+    
+    Plot (c) represents the Basile dataset using 300-dimensional Glove. The training accuracy stands at 91.75\%, while the validation accuracy is 89.83\%. Additionally, the training loss is 29.36\%, and the validation loss is 31.76\%.
+     \begin{figure}[H]
+		\centering
+		\includegraphics[height=7cm]{Bert_accuracy_multiclass.png} 
+		\caption{Performance Metrics of BERT Model on Multilingual Multiclass Classification: Accuracy, Loss, and F1 Score.}
+		\label{fig:Bert Accuracy3}
+    \end{figure}
+    \subsection{\textbf{Multiclass Multi-lingual Classification}}
+    The figure \ref{fig:Bert Accuracy3} shows the Loss, Accuracy, and F1-score of the Multilingual Multiclass Classification.
+
+   
+    The figure displays performance metrics across datasets. Training accuracy reached 91\%, while validation accuracy slightly decreased to 89\%. Testing accuracy stood at 80\%, indicating some challenges in generalization.
+
+    
+    Training loss was 15\%, increasing to 20\% in validation. F1-score remained consistent at 82\% during training and 80\% during validation, reflecting strong model performance in balancing precision and recall.
+
+    \subsection{\textbf{Comparison}}
+        \subsubsection{\textbf{Machine learning Models}}
+        
+    Comparing the performance of the models, we observe that for binary classification, the machine learning models performed best with TF-IDF and 300-dimensional GloVe embeddings, achieving over 75\% accuracy, as shown in Table \ref{TABLE:Binary Accuracy}.
+    
+
+    However, for multiclass classification, the machine learning models did not perform well as we can see in Table \ref{TABLE:Multiclass_Accuracy_RF_XGboost}. Even with the best embeddings, Word2Vec and TF-IDF, the accuracies were in the 50s. An exception is the Davidson dataset, where the models performed relatively better. The poorer performance on other datasets can be attributed to significant class imbalances. For instance, the Dynamic dataset had 18,993 samples labeled as "No," while the remaining samples were divided among six other classes, leading to biased results. Similarly, the Mandl dataset had 4,456 samples labeled as "None," with the rest divided among three other classes, contributing to the observed performance issues.
+    
+        \subsubsection{\textbf{Deep learning Models}}
+        
+        We employed two deep learning models, LSTM and BERT, in our analysis. Table \ref{TABLE:multiclass_binary_LSTM_ACcuracy} displays the accuracy and F1-score for the LSTM model. The LSTM model performed best on the Davidson dataset, but due to data bias, it did not perform as well on the Mandl and Dynamic datasets. Despite these challenges, the LSTM model outperformed the Random Forest and XGBoost models, achieving accuracies of over 65\%.
+
+
+        Table \ref{TABLE:Binary_BERT_ACcuracy} presents the accuracy and F1-score for the BERT model, which achieved the highest accuracy, exceeding 90\%. This impressive performance can be attributed to the use of a pre-trained model that was fine-tuned on our dataset. It is likely that a model trained from scratch would not have achieved such high performance.
+
+        \subsubsection{\textbf{Multilingual Classification}}
+        
+        We used a pre-trained BERT model and fine-tuned it on our dataset, achieving impressive accuracy. For binary classification, we achieved an accuracy of 86.82\%, and for multiclass classification, we reached 88.67\%. When compared to the results from the literature, specifically the study by Almaliki et al. (2023), \cite{b2} our accuracies are quite good. In that study, the highest reported accuracy was 86\%, indicating that our fine-tuned BERT model performs exceptionally well in the context of hate speech detection.
+
+    \section{\textbf{Conclusion}}
+    
+	Our project has made significant progress in tackling the complex issue of identifying hate speech in text data. By carefully preprocessing the data and applying machine learning and deep learning techniques, we've built a system known for its accuracy and reliability.
+
+     We integrated Random Forest and XGBoost classifiers with TF-IDF vectorization and word embeddings, forming a strong foundation for our models. Additionally, our deep learning component, powered by an LSTM network with GloVe embeddings, enhances our system's ability to understand language nuances. Furthermore, we utilized BERT for binary and multiclass classification tasks on multilingual datasets, significantly enhancing hate speech detection.
+
+    Through thorough evaluation using various metrics, we've confirmed the effectiveness of our models and identified areas for improvement. Our architecture is adaptable, accommodating different feature representations and model types to improve hate speech detection.
+
+    Looking ahead, we plan to further enhance the performance of all our models. This involves fine-tuning BERT more extensively across a wider range of datasets, as well as refining our machine learning and LSTM models.    
+    
+    Additionally, we are considering strategies to address dataset bias and imbalance. One approach is to augment the dataset by increasing the representation of underrepresented classes, particularly negative samples, to decrease imbalance and bias. By improving the balance of our dataset, we aim to enhance the robustness and fairness of our models, ensuring even greater accuracy and reliability in hate speech detection.
+
+\begin{thebibliography}{00}
+		\bibitem{b1} BBC
+            \url{https://www.bbc.com/news/newsbeat-59292509}
+            \bibitem{b2} Almaliki, Malik, Abdulqader M Almars, Ibrahim Gad, and El-Sayed Atlam. “ABMM: Arabic BERT-Mini Model for Hate-Speech Detection on Social Media.” In Electronics, volume 12, number 4, pages 1048, 2023. MDPI.
+            
+            \bibitem{b3} Anusha, MD, and Shashirekha, HL. “An Ensemble Model for Hate Speech and Offensive Content Identification in Indo-European Languages.” In FIRE (Working Notes), pages 253–259, 2020.
+            
+            \bibitem{b4} Davidson, D. Warmsley, M. Macy, I. Weber, Automated hate speech detection and the problem of offensive language, arXiv preprint arXiv:1703.04009 (2017).
+            
+            \bibitem{b5} U. Saha, A. Dubey, P. Bhattacharyya, Iit bombay at hasoc 2019: Supervised hate speech and offensive content detection in indo-european languages., in: FIRE (Working Notes),2019, pp. 352–358
+		
+		\bibitem{b6} Daouadi, Kheir Eddine and Boualleg, Yaakoub and Guehairia, Oussama. Deep Random Forest and AraBert for Hate Speech Detection from Arabic Tweets. \textit{Journal of Universal Computer Science}, 29(11): 1319--1335, 2023. Pensoft Publishers.
+
+		\bibitem{b7} Risch, Julian and Schmidt, Philipp and Krestel, Ralf. Data integration for toxic comment classification: Making more than 40 datasets easily accessible in one unified format. In \textit{Proceedings of the 5th Workshop on Online Abuse and Harms (WOAH 2021)}, pages 157--163, 2021.
+
+		\bibitem{b8} Mandl, Thomas and Modha, Sandip and Majumder, Prasenjit and Patel, Daksh and Dave, Mohana and Mandlia, Chintak and Patel, Aditya. Overview of the hasoc track at fire 2019: Hate speech and offensive content identification in indo-european languages. In \textit{Proceedings of the 11th annual meeting of the Forum for Information Retrieval Evaluation}, pages 14--17, 2019.
+
+	\bibitem{b9} \url{https://github.com/julian-risch/toxic-comment-collection/blob/main/src/toxic_comment_collection/datasets/mandl2019en.py}
+        \bibitem{b10} Basile, Valerio and Bosco, Cristina and Fersini, Elisabetta and Nozza, Debora and Patti, Viviana and Pardo, Francisco Manuel Rangel and Rosso, Paolo and Sanguinetti, Manuela. SemEval-2019 Task 5: Multilingual Detection of Hate Speech Against Immigrants and Women in Twitter. In \textit{Proceedings of the 13th International Workshop on Semantic Evaluation}, pages 54--63, 2019.
+
+		\bibitem{b11} Basil \url{https://github.com/julian-risch/toxic-comment-collection/blob/main/src/toxic_comment_collection/datasets/basile2019.py}
+		\bibitem{b12} Vidgen, Bertie and Thrush, Tristan and Waseem, Zeerak and Kiela, Douwe. Learning from the worst: Dynamically generated datasets to improve online hate detection. \textit{arXiv preprint arXiv:2012.15761}, 2020.
+
+        \bibitem{b13} Davidson, Thomas and Warmsley, Dana and Macy, Michael and Weber, Ingmar. Automated hate speech detection and the problem of offensive language. In \textit{Proceedings of the International AAAI Conference on Web and Social Media}, volume 11, number 1, pages 512--515, 2017.
+        \bibitem{b14} \url{https://github.com/julian-risch/toxic-comment-collection/blob/main/src/toxic_comment_collection/datasets/mandl2019ger.py}
+        \bibitem{b15} \url{https://www.mdpi.com/applsci/applsci-10-08237/article_deploy/html/images/applsci-10-08237-g001.png}
+        \bibitem{b16} The architecture of LSTM networks: An overview of the LSTM architecture and B. Available at: \url{https://www.researchgate.net/profile/Rui-Kang-13/publication/352760540/figure/fig3/AS:1040031523303426@1624974246568}
+	\end{thebibliography}
+	
+\end{document}
